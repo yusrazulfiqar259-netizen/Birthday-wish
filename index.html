@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:linear-gradient(45deg,#ff4e50,#fc913a);
+    color:white;
+}
+
+.container{
+    margin-top:100px;
+}
+
+h1{
+    font-size:50px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 30px yellow; }
+}
+
+#countdown{
+    font-size:30px;
+    margin-top:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#ff4e50;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🎂 Happy Birthday 🎉</h1>
+
+<p id="countdown"></p>
+
+<button onclick="showWish()">Click for Surprise 🎁</button>
+
+<p id="wish"></p>
+</div>
+
+<script>
+
+let birthday = new Date("March 20, 2026 00:00:00").getTime();
+
+let x = setInterval(function() {
+
+let now = new Date().getTime();
+let distance = birthday - now;
+
+let days = Math.floor(distance / (1000*60*60*24));
+let hours = Math.floor((distance % (1000*60*60*24))/(1000*60*60));
+let minutes = Math.floor((distance % (1000*60*60))/(1000*60));
+let seconds = Math.floor((distance % (1000*60))/1000);
+
+document.getElementById("countdown").innerHTML =
+"Birthday in: " + days + "d " + hours + "h " + minutes + "m " + seconds + "s";
+
+if(distance < 0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML = "🎉 TODAY IS THE DAY 🎂";
+}
+
+},1000);
+
+function showWish(){
+document.getElementById("wish").innerHTML =
+"💖 Wishing you a day filled with love, joy, and happiness! 💖";
+}
+
+</script>
+
+</body>
+</html>
